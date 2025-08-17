@@ -1,9 +1,9 @@
-import { useNavigation } from '@react-navigation/native';
+import { router } from 'expo-router'; // Add this import
 import React, { useCallback } from 'react';
+
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function ListScreen() {
-  const navigation = useNavigation();
 // Hardcoded stations
   const stations = [
     {
@@ -34,17 +34,18 @@ export default function ListScreen() {
 <TouchableOpacity
         style={styles.card}
         onPress={() =>
-          (navigation as any).navigate(
-            'SlotSelection' as never,
-            { stationId: item._id } as never
-          )
+       
+          router.push({
+            pathname: '/slot-selection',
+            params: { stationId: item._id }
+          })
         }
       >
               <Text style={styles.title}>{item.name}</Text>
       <Text style={styles.subtitle}>{item.address}</Text>
       <View style={styles.row}><Text style={styles.meta}>Available</Text><Text style={styles.value}>{item.availableSlots}/{item.totalSlots}</Text></View>
     </TouchableOpacity>
-  ), [navigation]);
+  ), []);
 
   return (
     <View style={styles.container}>

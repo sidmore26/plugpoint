@@ -1,11 +1,10 @@
-import { useNavigation, useRoute } from '@react-navigation/native';
+import { router, useLocalSearchParams } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function SlotSelectionScreen() {
-  const navigation = useNavigation();
-  const route = useRoute<any>();
-  const { stationId } = route.params || {};
+
+  const { stationId } = useLocalSearchParams();
 const station = {
   _id: 'station_1',
   name: 'Downtown EV Station',
@@ -31,11 +30,11 @@ const station = {
 
   const onContinue = () => {
     if (!selected) return;
-    (navigation as any).navigate('Payment' as never, {
-      stationId,
-      slotNumber: selected,
-      amount: 50, // flat rate demo
-    } as never);
+
+    router.push({
+            pathname: '/slot-selection',
+            params: { stationId: stationId, slotNumber: selected, amount: 50 }
+          });
   };
 
   return (

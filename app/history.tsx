@@ -1,6 +1,7 @@
-import { useNavigation } from '@react-navigation/native';
+import { router } from 'expo-router'; // Add this import
 import React, { useCallback } from 'react';
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
 
 type Booking = {
   _id: string;
@@ -44,7 +45,6 @@ const getStatusColor = (status: Booking['status']) => {
   return '#ef4444'; // cancelled/other
 };
 export default function HistoryScreen() {
-  const navigation = useNavigation();
   const userId = 'demo-user';
   const history = mockHistory;
 
@@ -57,8 +57,10 @@ export default function HistoryScreen() {
 <TouchableOpacity
         style={styles.card}
         onPress={() =>
-          (navigation as any).navigate('ChargingSessionFromHistory', { bookingId: item._id })
-
+router.push({
+            pathname: '/charging-session',
+            params: { bookingId: item._id }
+          })
         }
       >        <View style={styles.rowBetween}>
  <Text style={[styles.statusText, { color: getStatusColor(item.status) }]}>
@@ -69,7 +71,7 @@ export default function HistoryScreen() {
         <Text style={styles.date}>End: {end}</Text>
       </TouchableOpacity>
     );
-  }, [navigation]);
+  }, []);
 
   return (
     <View style={styles.container}>

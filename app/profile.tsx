@@ -1,9 +1,8 @@
-import { useNavigation } from '@react-navigation/native';
+import { router } from 'expo-router'; // Add this import
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function ProfileScreen() {
-  const navigation = useNavigation();
   const user = { name: 'Demo User', phone: '+91 90000 00000' };
 
   return (
@@ -13,10 +12,10 @@ export default function ProfileScreen() {
         <Text style={styles.name}>{user.name}</Text>
         <Text style={styles.sub}>{user.phone}</Text>
       </View>
-      <TouchableOpacity style={styles.rowBtn} onPress={() => navigation.navigate('Settings' as never)}>
+      <TouchableOpacity style={styles.rowBtn} onPress={() => router.push('/settings')}>
         <Text style={styles.rowText}>Settings</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={[styles.rowBtn, { marginTop: 12 }]} onPress={() => navigation.navigate('History' as never)}>
+      <TouchableOpacity style={[styles.rowBtn, { marginTop: 12 }]} onPress={() => router.push('/history')}>
         <Text style={styles.rowText}>View Sessions</Text>
       </TouchableOpacity>
     </View>
