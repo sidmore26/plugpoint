@@ -4,45 +4,57 @@ import React, { useMemo } from 'react';
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function MapScreen() {
-// Hardcoded stations array
-const stations = [
-  {
-    _id: 'station_1',
-    name: 'Downtown EV Station',
-    address: '123 Main Street, City Center',
-  },
-  {
-    _id: 'station_2',
-    name: 'Green Energy Hub',
-    address: '456 Park Avenue, Near Central Park',
-  },
-  {
-    _id: 'station_3',
-    name: 'Highway Fast Charge',
-    address: '789 Highway Road, Exit 22',
-  },
-  {
-    _id: 'station_4',
-    name: 'Mall Charging Point',
-    address: 'Mall Road, Basement Parking B2',
-  },
-];
+  // Hardcoded stations array
+  const stations = [
+    {
+      _id: 'station_1',
+      name: 'Downtown EV Station',
+      address: '123 Main Street, City Center',
+      availableSlots: 4,
+      totalSlots: 8,
+      occupiedSlots: [2, 4], // slots that are already taken
+    },
+    {
+      _id: 'station_2',
+      name: 'Green Energy Hub',
+      address: '456 Park Avenue, Near Central Park',
+      availableSlots: 4,
+      totalSlots: 5,
+      occupiedSlots: [2, 4], // slots that are already taken
+    },
+    {
+      _id: 'station_3',
+      name: 'Highway Fast Charge',
+      address: '789 Highway Road, Exit 22',
+      availableSlots: 2,
+      totalSlots: 6,
+      occupiedSlots: [2, 4], // slots that are already taken
+    },
+    {
+      _id: 'station_4',
+      name: 'Mall Charging Point',
+      address: 'Mall Road, Basement Parking B2',
+      availableSlots: 6,
+      totalSlots: 6,
+      occupiedSlots: [2, 4], // slots that are already taken
+    },
+  ];
 
-const markers = useMemo(
-  () =>
-    stations.map((s) => ({
-      id: s._id,
-      name: s.name,
-      subtitle: s.address,
-    })),
-  [stations]
-);
+  const markers = useMemo(
+    () =>
+      stations.map((s) => ({
+        id: s._id,
+        name: s.name,
+        subtitle: s.address,
+      })),
+    [stations]
+  );
 
   return (
     <View style={styles.container}>
       <View style={styles.mapPlaceholder}>
         <Text style={styles.mapText}>Map Preview
-        {'\n'}(Install native maps later or keep this lightweight view)</Text>
+          {'\n'}(Install native maps later or keep this lightweight view)</Text>
         {markers.slice(0, 5).map((m: any) => (
           <View key={m.id} style={styles.markerRow}>
             <MapPin size={16} color="#2563eb" />
