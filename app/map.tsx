@@ -1,10 +1,9 @@
-import { useNavigation } from '@react-navigation/native';
+import { router } from 'expo-router'; // Add this import
 import { List as ListIcon, MapPin, QrCode } from 'lucide-react-native';
 import React, { useMemo } from 'react';
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function MapScreen() {
-  const navigation = useNavigation();
 // Hardcoded stations array
 const stations = [
   {
@@ -59,7 +58,7 @@ const markers = useMemo(
           renderItem={({ item }: any) => (
             <TouchableOpacity
               style={styles.card}
-              onPress={() => (navigation as any).navigate('SlotSelection' as never, { stationId: item._id } as never)}
+              onPress={() => router.push('/slot-selection')}
             >
               <Text style={styles.title}>{item.name}</Text>
               <Text style={styles.subtitle}>{item.address}</Text>
@@ -71,11 +70,11 @@ const markers = useMemo(
       </View>
 
       <View style={styles.fabRow}>
-        <TouchableOpacity style={styles.fab} onPress={() => navigation.navigate('QRScanner' as never)}>
+        <TouchableOpacity style={styles.fab} onPress={() => router.push('/qr-scanner')}>
           <QrCode color="white" />
           <Text style={styles.fabText}>Scan QR</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={[styles.fabSecondary, { marginTop: 12 }]} onPress={() => navigation.navigate('List' as never)}>
+        <TouchableOpacity style={[styles.fabSecondary, { marginTop: 12 }]} onPress={() => router.push('/list')}>
           <ListIcon color="#111827" />
           <Text style={styles.fabSecondaryText}>Open List</Text>
         </TouchableOpacity>

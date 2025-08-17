@@ -1,12 +1,11 @@
-import { useNavigation, useRoute } from '@react-navigation/native';
+import { router, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 
 export default function ChargingSessionScreen() {
-  const navigation = useNavigation();
-  const route = useRoute<any>();
-  const { bookingId } = route.params || {};
+
+const { bookingId } = useLocalSearchParams();
 
  // Hardcoded active session data
   const active = {
@@ -20,7 +19,7 @@ export default function ChargingSessionScreen() {
   // No mutation — just simulate completion
   const onComplete = async () => {
     console.log(`Session completed for bookingId: ${bookingId}`);
-    navigation.navigate('History' as never);
+    router.push('/history'); // Navigate to history screen
   };
 
   const [tick, setTick] = useState(0);

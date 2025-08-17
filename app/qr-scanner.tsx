@@ -1,12 +1,12 @@
-import { useNavigation } from '@react-navigation/native';
 import { Camera } from 'expo-camera';
+import { router } from 'expo-router'; // Add this import
+
 import React, { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 type BarCodeResult = { type: string; data: string };
 
 export default function QRScannerScreen() {
-  const navigation = useNavigation();
   const [hasPermission, setHasPermission] = useState<boolean | null>(null);
   const [manualCode, setManualCode] = useState('');
   const [scanned, setScanned] = useState(false);
@@ -33,14 +33,20 @@ export default function QRScannerScreen() {
       if (scanned) return;
       setScanned(true);
       const stationId = parseStationId(data);
-      (navigation as any).navigate('SlotSelection', { stationId });
+      router.push({
+            pathname: '/slot-selection',
+            params: { stationId: stationId }
+          });
     },
-    [navigation, scanned]
+    [scanned]
   );
 
   const onSubmitManual = () => {
     if (!manualCode) return;
-    (navigation as any).navigate('SlotSelection', { stationId: manualCode.trim() });
+    router.push({
+            pathname: '/slot-selection',
+            params: { stationId: manualCode.trim() }
+          });
   };
 
   if (hasPermission === null) {
